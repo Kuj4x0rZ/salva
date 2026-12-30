@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salva • La costa del Burrito</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102e36;color:#fff4d5;font:bold 16px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{width:min(100%,1200px,calc((100dvh - 92px)*2));position:relative}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-touch-callout:none}
+nav{display:flex;align-items:center;gap:1%;padding:10px;background:#173d46;border-top:3px solid #e6af58;justify-content:center}
+button{color:inherit;background:#26515a;border:2px solid #55747a;border-radius:14px;font:inherit;min-height:46px;padding:0 1em;cursor:pointer;box-shadow:0 3px #081e27}
+button[aria-pressed=true]{border-color:#ffca66;color:#ffd378;background:#103139}
+#fire,#next{background:linear-gradient(#ffda79,#ffa536);color:#472312;border-color:#ffe8a4;letter-spacing:1px}
+label{width:22%;text-align:center;font-size:14px}input{width:100%;display:block;accent-color:#ffc355;height:26px;margin:0}
+button:disabled{opacity:.55}aside{position:absolute;inset:0;background:#07232c99;display:grid;place-items:center;text-align:center}aside[hidden]{display:none}
+section{padding:24px;background:#133942;border:3px solid #ffcc70;border-radius:22px}h2{font: bold 32px Georgia;margin:0}
+@media(max-width:850px){nav{padding:6px}button{padding:0 8px;font-size:13px}label{font-size:12px}main{width:min(100%,calc((100dvh - 68px)*2))}}
+@media(orientation:portrait){main{width:100%}nav{flex-wrap:wrap;gap:12px}label{width:45%;order:-1}button{padding:0 12px}body:after{content:"Gira el móvil para jugar a pantalla ancha";font-size:13px;position:absolute;bottom:6vh}}
+#fire{display:none}#hint{min-height:3em;display:grid;align-items:center}#hint{width:42%;text-align:center;font-size:clamp(11px,1.5vw,16px);color:#ffd785}
+nav{gap:2%;flex-wrap:nowrap}button{touch-action:manipulation}
+@media(orientation:portrait){nav{flex-wrap:wrap}#hint{width:100%;order:-1;padding:8px}}
+</style>
+<main><canvas width="2400" height="1200" aria-label="Campo de tiro"></canvas>
+<nav><button id="gun">Cañón</button><button id="how">Mortero</button>
+<span id="hint"></span><button id="fire">¡FUEGO!</button><button id="sound" aria-label="Silenciar">🔊</button><button id="reset" aria-label="Reiniciar nivel">↻</button></nav>
+<aside hidden><section><h2></h2><p></p><button id="next"></button></section></aside></main>
+<script src="matter.min.js"></script><script src="audio.js"></script><script src="salva.js"></script></html>

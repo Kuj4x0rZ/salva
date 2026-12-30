@@ -1,0 +1,6 @@
+node_modules/
+*.dat
+*.wav
+preview.jpg
+*.cjs
+package*.json
