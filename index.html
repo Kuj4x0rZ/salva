@@ -16,9 +16,64 @@ section{padding:24px;background:#133942;border:3px solid #ffcc70;border-radius:2
 #fire{display:none}#hint{min-height:3em;display:grid;align-items:center}#hint{width:42%;text-align:center;font-size:clamp(11px,1.5vw,16px);color:#ffd785}
 nav{gap:2%;flex-wrap:nowrap}button{touch-action:manipulation}
 @media(orientation:portrait){nav{flex-wrap:wrap}#hint{width:100%;order:-1;padding:8px}}
+
+body:has(#cover[open])::after{display:none}
+#cover{padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;background:#102e36;color:#fff4d5}
+#cover::backdrop{background:#102e36}
+#cover[open]{display:grid;place-items:center}
+#bay{width:min(100vw,177.7dvh);aspect-ratio:16/9;background:url(assets/portada.jpg) center/100% 100% no-repeat;display:grid;place-items:center;position:relative;container-type:inline-size}
+#card{width:33%;margin-left:5%;text-align:center;background:linear-gradient(155deg,#204e4bf5,#0b3038fa);border:2px solid #ffc766;box-shadow:0 10px 24px #102e3666,inset 0 0 0 4px #143635;border-radius:2cqw;padding:2cqw 1.6cqw;font-size:1.45cqw}
+#card h1{font:bold 6.4cqw/1 Georgia;letter-spacing:.04em;margin:.4cqw 0;color:#fff2c7;text-shadow:0 .32cqw #99612b,0 .55cqw #091e22}
+#card small{color:#ffcd73;letter-spacing:.17em;font-size:.81em}
+#card p{margin:1.5cqw 0;font-size:1em;line-height:1.5}
+#choice{display:flex;align-items:center;justify-content:space-between;margin:1.4cqw 0;gap:.3em}
+#choice button{width:3.7cqw;padding:0;min-height:40px;height:4cqw;font-size:2em;line-height:1;border-color:#73988e}
+#mapTitle{font:bold 1.23em Georgia}
+#mapTitle small{display:block;font: bold .62em system-ui;letter-spacing:.12em;margin-bottom:.3em}
+#play{background:linear-gradient(#ffdf80,#ffac32);border-color:#ffecae;box-shadow:0 4px #a95a18,0 7px #09282c;color:#472312;font:bold 1.6em Georgia;width:78%;height:5cqw;min-height:42px}
+#play:active{transform:translateY(3px)}
+#bay>#sound{position:absolute;right:2%;top:3%;background:#102e36da;border-color:#ffcf74}
+#home{padding:0 .6em;font-size:20px}
+@media(orientation:portrait){
+ #cover[open]{align-content:center} #bay>#sound{top:8px;right:auto;left:50%;transform:translateX(-50%)}
+ #bay{width:100%;aspect-ratio:auto;background-position:top;background-size:100% auto;padding-top:51%}
+ #card{width:min(90%,400px);font-size:clamp(14px,4vw,18px);margin:0;padding:20px;border-radius:22px}
+ #card h1{font-size:3.7em}#card p,#choice{margin:16px 0}
+ #choice button{width:44px;height:46px}#play{height:52px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #card{font-size:max(11px,1.45cqw);padding:1.4cqw;width:36%}
+ #choice button{width:40px}#choice,#card p{margin:1cqw 0}
+}
+#crew{display:flex;align-items:center;justify-content:space-between;font-size:1.15em;color:#ffdd97}
+#crew button{font-size:1.65em;width:max(3.7cqw,40px);padding:0;min-height:40px}
+#portrait{width:clamp(54px,7cqw,100px);cursor:default;margin:auto}
+#card{padding:1.3cqw 1.6cqw}#card p{margin:1cqw 0}#card h1{font-size:5.2cqw}
+#weather{position:absolute;inset:0 auto auto 0;pointer-events:none;background:#91cee0 center/cover}
+canvas[aria-label]{position:relative}
+#load{display:flex;gap:4px;min-width:0;margin:0;padding:0 0 0 7px;border:0;border-left:1px solid #799694}
+#load button{background:#12333c;color:#ffe9bb}
+#load button[aria-pressed=true]{background:#ffcf6e;color:#45270e}
+#hint{display:none}
+nav{gap:5px}
+nav button{padding:0 clamp(4px,1vw,14px);font-size:clamp(11px,1.6vw,16px);white-space:nowrap}
+@media(max-width:950px){nav button{padding:0 6px;font-size:12px}}
+@media(max-width:800px){nav{flex-wrap:wrap;padding:4px;gap:5px}#load{order:1;flex:0 0 100%;padding:0;border:0;justify-content:center}#load button{flex:1;padding:0 1px}nav button{min-height:40px;padding:0 9px}main{width:min(100%,calc((100dvh - 100px)*2))}}
+@media(orientation:portrait){#card{padding:14px}#card h1{font-size:2.6em}main{width:100%}}
+@media(orientation:landscape) and (max-height:400px){#card{padding:6px 12px}#card p{font-size:10px}#portrait{width:48px}}
 </style>
 <main><canvas width="2400" height="1200" aria-label="Campo de tiro"></canvas>
-<nav><button id="gun">Cañón</button><button id="how">Mortero</button>
-<span id="hint"></span><button id="fire">¡FUEGO!</button><button id="sound" aria-label="Silenciar">🔊</button><button id="reset" aria-label="Reiniciar nivel">↻</button></nav>
+<nav><button id="home" aria-label="Volver a la portada">⌂</button><button id="gun">Cañón</button><button id="how">Mortero</button>
+<fieldset id="load" aria-label="Munición"></fieldset><span id="hint"></span><button id="fire">¡FUEGO!</button><button id="sound" aria-label="Silenciar">🔊</button><button id="reset" aria-label="Reiniciar nivel">↻</button></nav>
 <aside hidden><section><h2></h2><p></p><button id="next"></button></section></aside></main>
-<script src="matter.min.js"></script><script src="audio.js"></script><script src="salva.js"></script></html>
+<dialog id="cover" aria-labelledby="name">
+<div id="bay"><div id="card">
+<small>LA COSTA DEL BURRITO</small>
+<h1 id="name">SALVA</h1>
+<p>Derrota a los enemigos.<br>↕ Apunta · ↔ Estira · Suelta para disparar</p>
+<div id="crew"><button id="leftCrew" aria-label="Artillero anterior">‹</button><div><canvas id="portrait" width="144" height="122"></canvas><span id="who"></span></div><button id="rightCrew" aria-label="Artillero siguiente">›</button></div>
+<div id="choice"><button id="prev" aria-label="Mapa anterior">‹</button><div id="mapTitle" aria-live="polite"></div><button id="forward" aria-label="Mapa siguiente">›</button></div>
+<button id="play" autofocus>Jugar</button>
+</div></div></dialog>
+<script src="matter.min.js"></script><script src="audio.js"></script><script src="siege.js"></script><script src="salva.js"></script></html>
+
